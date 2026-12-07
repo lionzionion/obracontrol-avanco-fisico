@@ -124,6 +124,13 @@ const mod={
        this.loadDate(id);break;
      case 'sync':this.synchronize();break;
      case 'add-activity':this.addActivity();break;
+     case 'choose-photos':{
+       if(!this.admin)return this.notice('Somente administradores podem incluir fotos no RDO.',true);
+       const input=$('rdoNewPhotos');
+       if(!input)return this.notice('Abra o RDO para adicionar as fotografias.',true);
+       input.click();
+       break;
+     }
      case 'remove-activity':this.removeActivity(id);break;
      case 'remove-photo':await this.removeManualPhoto(id);break;
      case 'move-up':case 'move-down':this.reorder(id,action==='move-up'?-1:1);break;
@@ -388,6 +395,10 @@ const mod={
    const root=$('rdoApp');if(!root)return;
    if(!force&&((root.contains(document.activeElement)&&document.activeElement!==document.body) || this.dirty))return;
    if(!this.state?.user){root.innerHTML='<div class="empty">Faça login para acessar os RDOs.</div>';return}
+   // Evita reentrância na primeira renderização: loadDate já chama render(true).
+   // Sem este retorno o HTML externo sobrepunha a tela correta após atualizar.
+   if(!this.draft){this.loadDate(this.date);return}
+   const d=this.draft;
    const isAdmin=this.admin,readonly=!isAdmin;
    const state=this.current?.status||'draft',approved=state==='approved',submitted=state==='submitted',returned=state==='returned';
    const waitingCount=this.rows.filter(x=>x.status==='submitted').length;
@@ -396,10 +407,26 @@ const mod={
    const photoCount=this.draft?.work_date===this.date?this.draft.photo_manifest.length:(this.bridge.state.photos||[]).filter(p=>records.some(e=>e.id===p.entryId)).length;
    const dateInput='<input id="rdoDate" class="input" type="date" value="'+esc(this.date)+'">';
    const top='<div class="rdo-stats"><div><small>RDOs aprovados</small><strong>'+approvedCount+'</strong></div><div><small>Aguardando análise</small><strong>'+waitingCount+'</strong></div><div><small>Fotos no RDO</small><strong>'+photoCount+'</strong></div></div>'+
-    '<div class="rdo-picker"><label>Data de referência do RDO '+dateInput+'</label><button type="button" class="btn primary" data-rdo-action="load">Abrir dia</button></div>'+
+    '<div class="rdo-picker"><label>Data de referência do RDO '+dateInput+'</label>'+
+    '<button type="button" class="btn primary" data-rdo-action="load">＋ Inserir / abrir RDO</button></div>'+
+    (isAdmin?
+     '<div class="rdo-quick-actions" aria-label="Ações de lançamento do RDO">'+
+       '<div class="rdo-quick-label"><strong>'+esc(this.current?seq(this.current):'Novo RDO')+'</strong><small> · '+esc(statusLabels[state]||state)+'</small></div>'+
+       '<div class="rdo-quick-buttons">'+
+         '<button type="button" class="btn primary rdo-quick-insert" data-rdo-action="add-activity">＋ Inserir atividade</button>'+
+         '<button type="button" class="btn" data-rdo-action="choose-photos">＋ Inserir fotos</button>'+
+         '<button type="button" class="btn rdo-quick-save" data-rdo-action="save">Salvar RDO</button>'+
+         (!['submitted','approved','final'].includes(state)?
+           '<button type="button" class="btn rdo-submit-btn" data-rdo-action="submit">Enviar para aprovação</button>':'')+
+       '</div>'+
+       (state==='submitted'?
+         '<small class="rdo-quick-help">RDO enviado para análise. Você pode inserir atividades e fotos; salve as alterações para reabrir uma revisão e, depois, envie novamente.</small>':
+         state==='approved'||state==='final'?
+         '<small class="rdo-quick-help">RDO aprovado. Novas alterações serão salvas no mesmo número, com histórico preservado e nova aprovação.</small>':
+         '<small class="rdo-quick-help">Inclua atividades e fotos diretamente, sem precisar lançar itens de medição.</small>')+
+     '</div>':
+     '<div class="rdo-access-note">Sua conta pode consultar os RDOs. A inclusão de atividades e fotos exige perfil de administrador.</div>')+
     '<div class="note">O RDO reúne lançamentos de <strong>produção</strong> e também aceita <strong>atividades e fotos avulsas</strong>, sem gerar quantitativos ou medições. As fotos dos lançamentos continuam vinculadas à data de execução. Equipe, clima e equipamentos exigem conferência manual.</div>';
-   if(!this.draft)this.loadDate(this.date);
-   const d=this.draft||draftDefaults(this.date);
    const locked=readonly?'disabled':'';
    // Nenhum aviso de complemento: todos os registros entram no editor do proprio RDO.
    const syncNotice='';

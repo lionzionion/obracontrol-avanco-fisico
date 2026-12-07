@@ -99,3 +99,16 @@
 .rdo-version small{color:#bad3e1;font-size:11px}
 .rdo-version .btn{font-size:11px;padding:7px 11px;min-height:32px}
 @media(max-width:540px){.rdo-version{align-items:flex-start;flex-direction:column}.rdo-version .btn{width:100%}}
+
+/* RDO sempre acessível: lançamento e salvamento em destaque, inclusive após refresh. */
+.rdo-quick-actions{position:sticky;top:8px;z-index:18;display:grid;gap:10px;padding:14px 16px;margin:14px 0;background:#153349;border:1px solid #46748b;border-radius:14px;box-shadow:0 10px 24px #081a2a94}
+.rdo-quick-label{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.rdo-quick-label strong{font-size:13px;color:#e5f8ff}
+.rdo-quick-label small{font-size:12px;color:#b5d1e3}
+.rdo-quick-buttons{display:flex;flex-wrap:wrap;gap:9px}
+.rdo-quick-buttons .btn{flex:1 1 auto;min-height:41px;font-size:12px;font-weight:800}
+.rdo-quick-insert{background:linear-gradient(120deg,#a4d632,#83bd32)!important;border-color:#a3d73d!important;color:#12211f!important}
+.rdo-quick-save{background:#1c5d60!important;color:#dcfff7!important;border-color:#4aabb0!important}
+.rdo-quick-help{font-size:11px;color:#b7d2df;line-height:1.45}
+.rdo-access-note{padding:13px 15px;margin:12px 0;color:#d3dfed;border:1px solid #3b5970;border-radius:11px;background:#172e43;font-size:12px}
+@media(max-width:610px){.rdo-quick-actions{top:4px;padding:11px 12px}.rdo-quick-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.rdo-quick-buttons .btn{width:100%;min-height:39px;padding:9px 8px;font-size:11px;white-space:normal}.rdo-picker .btn{flex:1 1 auto}}

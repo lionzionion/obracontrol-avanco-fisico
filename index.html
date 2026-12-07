@@ -63,7 +63,7 @@ async function syncUser(session){
  el('authGate').hidden=true;el('cloudUser').textContent=profile.display_name+' • '+(profile.role==='admin'?'Administrador':'Colaborador');
  el('cloudUserMobile').textContent=profile.display_name;
  el('entryAuthor').value=el('entryAuthor').value||profile.display_name;
- if(changed)await reload();
+ if(changed){await reload();if(location.hash==='#rdo')navigate('rdo')}
 }
 async function loginCloud(e){
  e.preventDefault();if(!cloud)return;
@@ -146,7 +146,7 @@ function itemEntries(id){return state.entries.filter(e=>e.itemId===id).sort((a,b
 function itemPhotos(id){return state.photos.filter(p=>p.itemId===id)}
 function status(info){return info.exec<=0?'Não iniciado':info.exec+1e-7<info.planned?'Em andamento':info.exec<=info.planned+1e-7?'Concluído':'Excedente'}
 function statusClass(info){return info.exec<=0?'':info.exec<info.planned?'go':info.exec<=info.planned+1e-7?'done':'over'}
-function navigate(screen){state.screen=screen;document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.dataset.screen===screen));document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('active',x.dataset.nav===screen));if(screen==='items')renderItems();if(screen==='history')renderHistory();if(screen==='measure')renderMeasure();if(screen==='bm')window.ObraBM?.render();if(screen==='rdo')window.ObraRDO?.render(true);window.scrollTo({top:0,behavior:'smooth'})}
+function navigate(screen){state.screen=screen;if(screen==='rdo'){if(location.hash!=='#rdo')history.replaceState(null,'',location.pathname+location.search+'#rdo')}else if(location.hash==='#rdo')history.replaceState(null,'',location.pathname+location.search);document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.dataset.screen===screen));document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('active',x.dataset.nav===screen));if(screen==='items')renderItems();if(screen==='history')renderHistory();if(screen==='measure')renderMeasure();if(screen==='bm')window.ObraBM?.render();if(screen==='rdo')window.ObraRDO?.render(true);window.scrollTo({top:0,behavior:'smooth'})}
 function switchContract(val){state.contract=val;document.querySelectorAll('[data-contract]').forEach(x=>x.classList.toggle('active',x.dataset.contract===val));if(!filteredItems().some(i=>i.id===state.featured))state.featured=filteredItems()[0]?.id||'g_3';if(!filteredItems().some(i=>i.id===state.selected))state.selected=filteredItems()[0]?.id||'g_3';render()}
 function render(){renderStats();renderDashboard();renderItemSelect();renderEntrySummary();renderItems();renderMeasure();renderHistory();if(el('detailDialog').open&&state.detail)renderDetail();window.ObraBM?.render();window.ObraRDO?.render()}
 function renderStats(){const items=filteredItems();const active=items.filter(i=>calc(i).exec>0);const done=items.filter(i=>calc(i).exec>=calc(i).planned-1e-7);const photos=state.photos.filter(p=>items.some(i=>i.id===p.itemId)).length;el('stats').innerHTML=[{k:'Serviços cadastrados',v:items.length,sub:'Itens das propostas',icon:'▤'},{k:'Itens em execução',v:active.length,sub:'Com produção registrada',icon:'↗'},{k:'Itens concluídos',v:done.length,sub:'100% da meta ou mais',icon:'✓'},{k:'Fotos da obra',v:photos,sub:'Vinculadas aos itens',icon:'▧'}].map(x=>`<div class="stat"><span class="icon">${x.icon}</span><div class="k">${esc(x.k)}</div><div class="v">${nf(x.v,0)}</div><div class="sm">${esc(x.sub)}</div></div>`).join('')}
