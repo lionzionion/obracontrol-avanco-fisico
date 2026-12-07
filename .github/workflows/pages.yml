@@ -49,6 +49,7 @@ jobs:
           node --check rdo-module.js
           node tests/rdo-manual.test.cjs
           node tests/rdo-sync.test.cjs
+          node tests/rdo-launch-buttons.test.cjs
           node --check central/quantity-normalization.js
           node central/tests/verba.test.cjs
           node --check central/dashboard.js
