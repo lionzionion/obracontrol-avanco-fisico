@@ -77,7 +77,7 @@ A aba **RDOs e Relatórios** prepara um **Relatório Diário de Obra** a partir 
 ### Como usar
 
 1. Faça login e abra **RDOs e Relatórios** no menu (desktop ou celular).
-2. Selecione a **data de referência** e clique **Abrir dia**.
+2. Selecione a **data de referência** e clique em **+ Inserir / abrir RDO**. Se já existir um relatório para essa data, ele será aberto para edição, sem criar duplicatas. No topo aparecem sempre os botões **+ Inserir atividade**, **+ Inserir fotos** e **Salvar RDO** para administradores, mesmo que a versão esteja enviada ou aprovada. O link direto `#rdo` mantém a aba aberta ao recarregar a página.
 3. O RDO carrega os **lançamentos de produção daquela data**, somando quantidades do mesmo item e frente; também carrega fotos vinculadas a **qualquer apontamento da data**, mesmo que o upload tenha ocorrido em dia posterior.
 4. Revise as **descrições técnicas de cada serviço**. O RDO incorpora lançamentos e fotos atuais quando a data é aberta. O botão **Salvar rascunho / Salvar alterações** consulta novamente a nuvem antes de gravar. Quantidades vêm dos lançamentos; para corrigi-las, use **Editar lançamento**. **Atualizar registros do dia** faz outra consulta ao servidor.
 5. Clique **+ Adicionar atividade avulsa** para registrar uma atividade sem item contratual. Informe título, frente/local, responsável e descrição; esses registros **não alteram quantidades, medições ou avanço físico**. Podem ser editados ou removidos enquanto o RDO está em edição, mesmo quando a versão anterior estava aprovada. A atualização preserva as atividades avulsas.
